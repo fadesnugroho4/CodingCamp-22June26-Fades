@@ -1,0 +1,729 @@
+/* Expense & Budget Visualizer – styles.css */
+
+/* ─────────────────────────────────────────────
+   1. CSS Custom Properties — Light Mode
+   ───────────────────────────────────────────── */
+:root {
+  /* Category badge colors — match CATEGORY_COLORS in app.js */
+  --color-food:      #FF6384;
+  --color-transport: #36A2EB;
+  --color-fun:       #FFCE56;
+
+  /* Neutral palette */
+  --bg:           #f4f5f7;
+  --surface:      #ffffff;
+  --text:         #1a1d23;
+  --text-muted:   #6b7280;
+  --border:       #e2e5ea;
+  --accent:       #1a73e8;
+  --accent-hover: #1558b0;
+  --danger:       #e53e3e;
+
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08), 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* ─────────────────────────────────────────────
+   Dark Mode overrides
+   ───────────────────────────────────────────── */
+body.dark {
+  --bg:         #0f1117;
+  --surface:    #1e2130;
+  --text:       #e8eaf0;
+  --text-muted: #8b91a7;
+  --border:     #2e3249;
+  --accent:     #4d9fff;
+  --accent-hover: #2e88ff;
+  --danger:     #ff6b6b;
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.4), 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* ─────────────────────────────────────────────
+   2. Reset & Base
+   ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* ─────────────────────────────────────────────
+   3. App container — centered, max-width
+   ───────────────────────────────────────────── */
+#app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ─────────────────────────────────────────────
+   4. Header — title left, balance right
+   ───────────────────────────────────────────── */
+header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.02em;
+}
+
+#theme-toggle {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  width: 36px;
+  height: 36px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+#theme-toggle:hover {
+  background: var(--border);
+}
+
+#balance-display {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  word-break: break-all;
+}
+
+/* ─────────────────────────────────────────────
+   5. Form section — card, flex-row inputs
+   ───────────────────────────────────────────── */
+#form-section {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+
+#form-section h2 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: var(--space-md);
+}
+
+#transaction-form {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+#transaction-form input,
+#transaction-form select {
+  flex: 1 1 140px;
+  height: 40px;
+  padding: 0 var(--space-md);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* Custom select arrow */
+#transaction-form select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+}
+
+#transaction-form input:focus,
+#transaction-form select:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+#transaction-form input::placeholder {
+  color: var(--text-muted);
+}
+
+#transaction-form button[type="submit"] {
+  height: 40px;
+  padding: 0 var(--space-lg);
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+#transaction-form button[type="submit"]:hover {
+  background: var(--accent-hover);
+}
+
+#transaction-form button[type="submit"]:active {
+  transform: scale(0.97);
+}
+
+/* Inline validation error */
+#form-error {
+  width: 100%;
+  color: var(--danger);
+  font-size: 0.82rem;
+  font-weight: 500;
+  margin-top: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
+  background: #fff5f5;
+  border-left: 3px solid var(--danger);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+/* ─────────────────────────────────────────────
+   6. Main content — 3 columns
+   ───────────────────────────────────────────── */
+#main-content {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-lg);
+  align-items: flex-start;
+}
+
+#balance-section {
+  flex: 0 0 140px;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-sm);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+}
+
+#transaction-section {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+
+#chart-section {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+
+#balance-section h2,
+#transaction-section h2,
+#chart-section h2 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: var(--space-md);
+}
+
+/* Override heading color inside balance card */
+#balance-section h2 {
+  color: var(--text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+#balance-currency {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: var(--space-xs);
+}
+
+/* ─────────────────────────────────────────────
+   7. Transaction list — scrollable, no bullets
+   ───────────────────────────────────────────── */
+#transaction-list {
+  list-style: none;
+  max-height: 400px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Slim scrollbar (Webkit) */
+#transaction-list::-webkit-scrollbar {
+  width: 5px;
+}
+#transaction-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+#transaction-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+
+/* ─────────────────────────────────────────────
+   8. Transaction list items
+      Layout: [name ──── flex] [amount] [badge] [delete]
+   ───────────────────────────────────────────── */
+#transaction-list li {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+#transaction-list li:hover {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+/* Name — grows to fill space, truncates on overflow */
+.txn-name {
+  flex: 1 1 0;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Amount — fixed width, right-aligned */
+.txn-amount {
+  flex: 0 0 76px;
+  text-align: right;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Category badge */
+.txn-category {
+  flex: 0 0 auto;
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 99px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  /* Default colour — overridden per category below */
+  background: var(--text-muted);
+  color: #ffffff;
+}
+
+/* Per-category badge colours matching CATEGORY_COLORS */
+.txn-category[data-category="Food"] {
+  background: var(--color-food);
+  color: #ffffff;
+}
+
+.txn-category[data-category="Transport"] {
+  background: var(--color-transport);
+  color: #ffffff;
+}
+
+.txn-category[data-category="Fun"] {
+  background: var(--color-fun);
+  color: #1a1d23; /* dark text for yellow badge */
+}
+
+/* Delete button */
+.txn-delete {
+  flex: 0 0 auto;
+  height: 28px;
+  padding: 0 var(--space-sm);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.txn-delete:hover {
+  color: var(--danger);
+  background: #fff5f5;
+  border-color: var(--danger);
+}
+
+/* ─────────────────────────────────────────────
+   9. Chart section — responsive canvas
+   ───────────────────────────────────────────── */
+#spending-chart {
+  width: 100% !important;
+  max-height: 280px;
+  display: block;
+}
+
+#chart-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  padding: var(--space-xl) 0;
+}
+
+#transaction-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  padding: var(--space-xl) 0;
+}
+
+/* ─────────────────────────────────────────────
+   10. Utility — hidden state
+   ───────────────────────────────────────────── */
+.hidden {
+  display: none !important;
+}
+
+/* Dark mode: balance card needs explicit surface override */
+body.dark #balance-section {
+  background: var(--surface);
+}
+
+body.dark #transaction-form input,
+body.dark #transaction-form select {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* ─────────────────────────────────────────────
+   12. Custom Category Manager
+   ───────────────────────────────────────────── */
+#category-section {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+
+#category-section h2 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: var(--space-md);
+}
+
+#category-form-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-md);
+}
+
+#new-category-name {
+  flex: 1 1 180px;
+  height: 36px;
+  padding: 0 var(--space-md);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+#new-category-name:focus {
+  border-color: var(--accent);
+}
+
+#new-category-name::placeholder {
+  color: var(--text-muted);
+}
+
+#add-category-btn {
+  height: 36px;
+  padding: 0 var(--space-md);
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+
+#add-category-btn:hover {
+  background: var(--accent-hover);
+}
+
+#category-error {
+  width: 100%;
+  color: var(--danger);
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: var(--space-xs);
+}
+
+#category-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.cat-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 99px;
+  padding: 4px 10px 4px 8px;
+  font-size: 0.82rem;
+}
+
+.cat-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.cat-label {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.cat-delete {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
+  transition: color 0.12s ease;
+}
+
+.cat-delete:hover {
+  color: var(--danger);
+}
+
+/* ─────────────────────────────────────────────
+   13. Monthly Summary
+   ───────────────────────────────────────────── */
+#summary-section {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+
+#summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+#summary-header h2 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+#summary-month-picker {
+  height: 34px;
+  padding: 0 var(--space-md);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.88rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+#summary-month-picker:focus {
+  border-color: var(--accent);
+}
+
+#summary-empty {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  padding: var(--space-lg) 0;
+}
+
+#summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+#summary-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: 2px solid var(--border);
+}
+
+#summary-table th:last-child,
+#summary-table td:last-child {
+  text-align: right;
+}
+
+#summary-table th:nth-child(2),
+#summary-table td:nth-child(2) {
+  text-align: center;
+}
+
+#summary-table tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s ease;
+}
+
+#summary-table tbody tr:hover {
+  background: var(--bg);
+}
+
+#summary-table td {
+  padding: var(--space-sm) var(--space-sm);
+  color: var(--text);
+}
+
+#summary-total-row {
+  border-top: 2px solid var(--border);
+}
+
+#summary-total-row td {
+  font-weight: 700;
+  color: var(--accent);
+  padding-top: var(--space-sm);
+}
+
+.summary-amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─────────────────────────────────────────────
+   11. Responsive — stack to column at ≤ 640px
+   ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  #app {
+    padding: var(--space-md) var(--space-sm);
+    gap: var(--space-md);
+  }
+
+  /* Header stacks vertically */
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+
+  #balance-display {
+    font-size: 1.3rem;
+  }
+
+  /* Form inputs stack to column */
+  #transaction-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #transaction-form input,
+  #transaction-form select,
+  #transaction-form button[type="submit"] {
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  /* Main content stacks to column */
+  #main-content {
+    flex-direction: column;
+  }
+
+  #balance-section,
+  #transaction-section,
+  #chart-section {
+    width: 100%;
+  }
+
+  #spending-chart {
+    max-height: 220px;
+  }
+}

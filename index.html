@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <div id="app">
+
+      <!-- ── Header ───────────────────────────────────────── -->
+      <header>
+        <h1>Expense &amp; Budget Visualizer</h1>
+        <button id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      </header>
+
+      <!-- ── Add Transaction Form ──────────────────────────── -->
+      <section id="form-section">
+        <h2>Add Transaction</h2>
+        <form id="transaction-form">
+          <input id="item-name" type="text" placeholder="Item name" autocomplete="off" />
+          <input id="item-amount" type="number" min="0.01" step="0.01" placeholder="Amount" />
+          <select id="item-category">
+            <option value="">Select category</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Fun">Fun</option>
+          </select>
+          <button type="submit">Add Transaction</button>
+          <p id="form-error" class="error hidden"></p>
+        </form>
+      </section>
+
+      <!-- ── Manage Custom Categories ─────────────────────── -->
+      <section id="category-section">
+        <h2>Manage Categories</h2>
+        <div id="category-manager">
+          <div id="category-form-row">
+            <input id="new-category-name" type="text" placeholder="New category name" autocomplete="off" />
+            <button id="add-category-btn" type="button">+ Add Category</button>
+            <p id="category-error" class="hidden"></p>
+          </div>
+          <ul id="category-list"></ul>
+        </div>
+      </section>
+
+      <!-- ── Main 3-column area ────────────────────────────── -->
+      <main id="main-content">
+        <section id="balance-section">
+          <h2>Total Balance</h2>
+          <div id="balance-display">0.00</div>
+          <span id="balance-currency">IDR</span>
+        </section>
+
+        <section id="transaction-section">
+          <h2>Transactions</h2>
+          <p id="transaction-empty">No transactions yet.</p>
+          <ul id="transaction-list"></ul>
+        </section>
+
+        <section id="chart-section">
+          <h2>Spending by Category</h2>
+          <canvas id="spending-chart" class="hidden"></canvas>
+          <p id="chart-empty">No data yet.</p>
+        </section>
+      </main>
+
+      <!-- ── Monthly Summary ───────────────────────────────── -->
+      <section id="summary-section">
+        <div id="summary-header">
+          <h2>Monthly Summary</h2>
+          <select id="summary-month-picker"></select>
+        </div>
+        <div id="summary-body">
+          <p id="summary-empty">No transactions for this month.</p>
+          <table id="summary-table" class="hidden">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Transactions</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+            <tfoot>
+              <tr id="summary-total-row">
+                <td colspan="2">Grand Total</td>
+                <td id="summary-grand-total"></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </body>
+</html>
